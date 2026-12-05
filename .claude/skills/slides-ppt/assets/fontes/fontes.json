@@ -1,0 +1,23 @@
+{
+  "_comentario": "Família do CSS -> peso -> nome que o PowerPoint usa (face) + arquivo. 'bold' = usar o negrito da família base. Peso que não está aqui usa o mais próximo. Source Serif 4 não tem Medium (500) estático: 500 sai como 400.",
+  "Inter": {
+    "400": { "face": "Inter", "file": "Inter-Regular.ttf" },
+    "500": { "face": "Inter Medium", "file": "Inter-Medium.ttf" },
+    "600": { "face": "Inter SemiBold", "file": "Inter-SemiBold.ttf" },
+    "700": { "face": "Inter", "bold": true, "file": "Inter-Bold.ttf" },
+    "800": { "face": "Inter ExtraBold", "file": "Inter-ExtraBold.ttf" },
+    "900": { "face": "Inter Black", "file": "Inter-Black.ttf" }
+  },
+  "Source Serif 4": {
+    "400": { "face": "Source Serif 4", "file": "SourceSerif4-Regular.ttf" },
+    "600": { "face": "Source Serif 4 Semibold", "file": "SourceSerif4-Semibold.ttf" },
+    "700": { "face": "Source Serif 4", "bold": true, "file": "SourceSerif4-Bold.ttf" }
+  },
+  "JetBrains Mono": {
+    "400": { "face": "JetBrains Mono", "file": "JetBrainsMono-Regular.ttf" },
+    "500": { "face": "JetBrains Mono Medium", "file": "JetBrainsMono-Medium.ttf" },
+    "600": { "face": "JetBrains Mono SemiBold", "file": "JetBrainsMono-SemiBold.ttf" },
+    "700": { "face": "JetBrains Mono", "bold": true, "file": "JetBrainsMono-Bold.ttf" },
+    "800": { "face": "JetBrains Mono ExtraBold", "file": "JetBrainsMono-ExtraBold.ttf" }
+  }
+}

@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITULO__</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: a practice deck for one learner, used with the teacher on a call
+   IDEA a language-lab console: each phrase is a track with a big play key
+   PICTURE the phrase list itself, play keys glowing, "your turn" bar filling while the learner repeats
+   COLOUR dark practice theme: near-black #05070A, glass cards, accent #00D8F5 for play and live state (montar_fala.py --cor swaps the accent for the brand colour)
+   TYPE Inter 800 titles + Inter body, JetBrains Mono for timers and counters
+   LAYOUT controls bar on top, sections stacked in one column up to 860px; phone: same column, sticky bar */
+:root{color-scheme:dark;--bg:#05070A;--solid:#0A0E14;--ink:#F2F6FA;--body:#C9D2DD;--sec:#9AA6B6;--dim:#6B788A;--cy:#00D8F5;--oncy:#00171C;--line:rgba(255,255,255,.07);--ctl:rgba(255,255,255,.12);--hi:rgba(255,255,255,.20);--red:#FF4D5E;--green:#23D18B;--glass:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.018))}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--body);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+body{background:radial-gradient(900px 420px at 85% -10%,rgba(0,216,245,.10),transparent 70%),var(--bg)}
+.wrap{max-width:860px;margin:0 auto;padding:clamp(24px,4vw,48px) max(4vw,16px) 64px}
+h1{font-size:clamp(32px,6vw,46px);line-height:1.05;letter-spacing:-.035em;font-weight:800;color:var(--ink);margin:0 0 8px;text-wrap:balance}
+.lead{color:var(--sec);margin:0 0 20px;max-width:62ch}
+.bar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;padding:12px 0;background:linear-gradient(var(--bg) 80%,transparent)}
+.seg{display:inline-flex;border:1px solid var(--ctl);border-radius:999px;padding:3px;background:var(--solid)}
+.seg button{border:0;background:none;color:var(--sec);font:500 15px Inter,sans-serif;padding:9px 16px;border-radius:999px;cursor:pointer;min-height:40px}
+.seg button[aria-pressed=true]{background:var(--cy);color:var(--oncy)}
+.now{flex:1 1 220px;color:var(--sec);font-size:14px;min-height:20px}
+section{margin-top:28px;padding:20px clamp(14px,3vw,24px);border:1px solid var(--line);border-radius:18px;background:var(--glass);box-shadow:0 12px 32px -8px rgba(0,0,0,.7)}
+section[hidden]{display:none}
+.head{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;justify-content:space-between;margin-bottom:6px}
+h2{font-size:22px;letter-spacing:-.022em;font-weight:700;color:var(--ink);margin:0}
+.how{color:var(--sec);margin:4px 0 14px;font-size:15px}
+.row{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:14px;align-items:center;padding:10px 8px;border-radius:12px;border:1px solid transparent;transition:border-color .16s,background .16s}
+.row:hover{border-color:var(--hi);background:rgba(255,255,255,.02)}
+.row.on{border-color:rgba(0,216,245,.45);background:rgba(0,216,245,.05)}
+.play{width:48px;height:48px;border-radius:50%;border:1px solid rgba(0,216,245,.45);background:rgba(0,216,245,.08);color:var(--cy);cursor:pointer;display:grid;place-items:center;transition:transform .16s,box-shadow .16s}
+.play:hover{transform:translateY(-2px);box-shadow:0 0 24px -4px rgba(0,216,245,.5)}
+.play:active{transform:scale(.975)}
+.play svg{width:18px;height:18px;fill:currentColor}
+.on .play{background:var(--cy);color:var(--oncy)}
+.txt{color:var(--ink);font-size:clamp(17px,2.4vw,20px);font-weight:500;line-height:1.35}
+.sub{display:block;color:var(--sec);font-size:14px;font-weight:400;margin-top:2px}
+.seo{font-family:"JetBrains Mono",monospace;color:var(--cy);font-size:15px}
+.dots{display:flex;gap:6px}
+.dot{width:30px;height:30px;border-radius:50%;border:1px solid var(--ctl);background:none;cursor:pointer;color:var(--dim);font:500 12px "JetBrains Mono",monospace}
+.dot.ok{background:var(--green);border-color:var(--green);color:#05140d}
+.btn{border:1px solid var(--ctl);background:var(--solid);color:var(--ink);font:500 15px Inter,sans-serif;padding:10px 16px;border-radius:999px;cursor:pointer;min-height:44px}
+.btn:hover{border-color:var(--hi)}
+.btn.pri{background:var(--cy);border-color:var(--cy);color:var(--oncy);box-shadow:0 0 24px -6px rgba(0,216,245,.5)}
+.btn:focus-visible,.play:focus-visible,.seg button:focus-visible,.dot:focus-visible,.chip:focus-visible,.cnt:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
+.turn{height:6px;border-radius:6px;background:var(--line);overflow:hidden;margin:4px 0 0}
+.turn i{display:block;height:100%;width:0;background:var(--cy)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.chip{border:1px solid var(--ctl);border-radius:999px;padding:8px 14px;color:var(--body);background:none;font:15px Inter,sans-serif;cursor:pointer;min-height:40px}
+.chip.ok{border-color:var(--green);color:var(--green)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px}
+.card{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--solid)}
+.card:hover{border-color:var(--hi)}
+.no{color:var(--red);text-decoration:line-through;font-size:14px;display:block}
+.yes{color:var(--ink);font-weight:700;font-size:18px}
+.cnt{font:500 15px "JetBrains Mono",monospace;color:var(--sec);border:1px solid var(--ctl);background:none;border-radius:10px;min-width:48px;min-height:44px;cursor:pointer}
+.cnt.hit{color:var(--red);border-color:rgba(255,77,94,.5)}
+.timer{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 14px}
+.clock{font:500 clamp(30px,6vw,40px) "JetBrains Mono",monospace;color:var(--ink);min-width:4.2ch;font-variant-numeric:tabular-nums}
+.clock.end{color:var(--red)}
+.total{color:var(--sec);font-size:15px}
+.total b{color:var(--ink);font-family:"JetBrains Mono",monospace}
+.foot{color:var(--dim);font-size:13px;margin-top:28px}
+@media(max-width:600px){.row{grid-template-columns:48px minmax(0,1fr)}.row .dots{grid-column:2}}
+@media(prefers-reduced-motion:reduce){.play,.row{transition:none}.play:hover{transform:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1 id="titulo">__TITULO__</h1>
+<p class="lead" id="lead"></p>
+
+<div class="bar">
+  <div class="seg" role="group" aria-label="Voz" id="vozes"></div>
+  <div class="seg" role="group" aria-label="Velocidad">
+    <button id="s-1" data-s="1" aria-pressed="true">Normal</button>
+    <button id="s-07" data-s="0.7" aria-pressed="false">Lento</button>
+  </div>
+  <span class="now" id="now"></span>
+</div>
+
+<section id="sec-d" hidden>
+  <div class="head"><h2>Dilo tres veces</h2><button class="btn pri" id="go-d">Practicar seguido</button></div>
+  <p class="how">Escucha, mira a tu profesora y dila tres veces, cada vez más rápido. Marca un círculo por vez.</p>
+  <div id="list-d"></div>
+</section>
+
+<section id="sec-p" hidden>
+  <div class="head"><h2>Pronunciación</h2></div>
+  <p class="how">Sistema SEO del curso: mayúsculas en la sílaba fuerte.</p>
+  <div id="list-p"></div>
+</section>
+
+<section id="sec-q" hidden>
+  <div class="head"><h2>Responde</h2><button class="btn pri" id="go-q">Practicar seguido</button></div>
+  <p class="how">Escucha la pregunta y responde empezando con una de estas. Toca la que usaste.</p>
+  <div class="chips" id="starts"></div>
+  <div id="list-q"></div>
+</section>
+
+<section id="sec-f" hidden>
+  <div class="head"><h2>Palabras prohibidas</h2></div>
+  <p class="how">Hablo dos minutos sobre mi semana. Cada vez que se me escapa una palabra prohibida, la profesora toca el contador. Meta: cero.</p>
+  <div class="timer"><span class="clock" id="clk-f"></span><button class="btn pri" id="tm-f">Empezar</button><button class="btn" id="rs-f">Reiniciar</button><span class="total">Se escaparon: <b id="tot-f">0</b></span></div>
+  <div class="grid" id="list-f"></div>
+</section>
+
+<section id="sec-t" hidden>
+  <div class="head"><h2 id="t-titulo"></h2></div>
+  <p class="how" id="t-como"></p>
+  <div class="timer"><span class="clock" id="clk-t"></span><button class="btn pri" id="tm-t">Empezar</button><button class="btn" id="rs-t">Reiniciar</button><span class="total">En portugués: <b id="tot-t">0</b></span><button class="cnt" id="pt-t" aria-label="Sumar una palabra en portugués">+1</button></div>
+  <div class="chips" id="must"></div>
+  <div id="list-t"></div>
+</section>
+
+<p class="foot"><span id="nota"></span> Lo que marcas queda guardado solo en este navegador. <button class="btn" id="reset">Borrar marcas</button></p>
+</div>
+
+<script>
+{
+const DADOS=__DADOS__;
+const ICON='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3.5v13l11-6.5z"/></svg>';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const KEY=DADOS.chave||"habla";
+let st={};try{st=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const VOZES=DADOS.vozes||[];
+let voz=VOZES.some(v=>v.id===st.voz)?st.voz:(VOZES[0]||{}).id,vel=st.vel||1;
+const D=DADOS.dilo||[],P=DADOS.pronuncia||[],Q=(DADOS.preguntas||{}).itens||[],STARTS=(DADOS.preguntas||{}).inicios||[];
+const F=(DADOS.prohibidas||{}).itens||[],T=DADOS.pitch||null;
+const au=new Audio();au.preload="auto";
+let run=0;
+const setNow=t=>{$("now").textContent=t};
+function mark(id){document.querySelectorAll(".row.on").forEach(r=>r.classList.remove("on"));const r=document.querySelector('[data-row="'+id+'"]');if(r){r.classList.add("on");r.scrollIntoView({block:"nearest",behavior:"smooth"})}}
+function play(id){return new Promise(res=>{au.src=(DADOS.embutido&&DADOS.embutido[voz+"-"+id])||("audio/"+voz+"-"+id+".mp3");au.playbackRate=vel;au.preservesPitch=true;au.onended=()=>res(au.duration||2);au.onerror=()=>{setNow("No se pudo cargar el audio.");res(0)};mark(id);au.play().catch(()=>{setNow("Toca de nuevo para escuchar.");res(0)})})}
+function wait(ms,bar,my){return new Promise(res=>{const t0=performance.now();const step=t=>{if(my!==run)return res(false);const k=Math.min(1,(t-t0)/ms);if(bar)bar.style.width=(k*100)+"%";k<1?requestAnimationFrame(step):res(true)};requestAnimationFrame(step)})}
+const row=(id,html,extra)=>'<div class="row" data-row="'+esc(id)+'"><button class="play" data-play="'+esc(id)+'" aria-label="Escuchar">'+ICON+'</button><div>'+html+'<div class="turn"><i id="bar-'+esc(id)+'"></i></div></div>'+(extra||"")+'</div>';
+const dots=id=>'<div class="dots">'+[1,2,3].map(n=>'<button class="dot'+((st.d||{})[id]>=n?" ok":"")+'" data-dot="'+esc(id)+'" data-n="'+n+'" aria-label="Vez '+n+'">'+n+'</button>').join("")+'</div>';
+function draw(){
+  $("vozes").innerHTML=VOZES.map(v=>'<button data-v="'+esc(v.id)+'" aria-pressed="'+(v.id===voz)+'">'+esc(v.nome)+'</button>').join("");
+  document.querySelectorAll("[data-s]").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.s===vel));
+  $("list-d").innerHTML=D.map(x=>row(x.id,'<div class="txt">'+esc(x.texto)+'</div>',dots(x.id))).join("");
+  $("list-p").innerHTML=P.map(x=>row(x.id,'<div class="txt">'+esc(x.palavra)+' <span class="seo">'+esc(x.seo)+'</span><span class="sub">'+esc(x.dica)+'</span></div>')).join("");
+  $("list-q").innerHTML=Q.map(x=>row(x.id,'<div class="txt">'+esc(x.texto)+'</div>')).join("");
+  $("starts").innerHTML=STARTS.map((s,i)=>'<button class="chip'+((st.s||{})[i]?" ok":"")+'" data-start="'+i+'">'+esc(s)+'</button>').join("");
+  $("list-f").innerHTML=F.map(x=>{const n=(st.f||{})[x.id]||0;return '<div class="card"><button class="play" data-play="'+esc(x.id)+'" aria-label="Escuchar '+esc(x.si)+'">'+ICON+'</button><div><span class="no">'+esc(x.no)+'</span><span class="yes">'+esc(x.si)+'</span><span class="sub">'+esc(x.ejemplo)+'</span></div><button class="cnt'+(n?" hit":"")+'" data-cnt="'+esc(x.id)+'" aria-label="Sumar '+esc(x.no)+'">'+n+'</button></div>'}).join("");
+  $("tot-f").textContent=Object.values(st.f||{}).reduce((a,b)=>a+b,0);
+  if(T){
+    $("must").innerHTML=(T.obligatorias||[]).map((w,i)=>'<button class="chip'+((st.m||{})[i]?" ok":"")+'" data-must="'+i+'">'+esc(w)+'</button>').join("");
+    $("list-t").innerHTML=T.modelo?row(T.modelo.id,'<div class="txt">'+esc(T.modelo.texto)+'<span class="sub">'+esc(T.modelo.nota)+'</span></div>'):"";
+    $("tot-t").textContent=st.pt||0;
+  }
+}
+async function practice(list,label,gap){
+  const my=++run;
+  for(const x of list){
+    if(my!==run)return;
+    setNow(label+": escucha");
+    const d=await play(x.id);
+    if(my!==run)return;
+    setNow(label+": ¡tu turno!");
+    const ok=await wait(gap(d)*1000,$("bar-"+x.id),my);
+    $("bar-"+x.id).style.width="0";
+    if(!ok)return;
+  }
+  setNow("¡Listo! Otra vez, o cambia la voz.");mark("");
+}
+function timer(key,secs){
+  let left=secs,iv=null;const c=$("clk-"+key),b=$("tm-"+key);
+  const show=()=>{c.textContent=Math.floor(left/60)+":"+String(left%60).padStart(2,"0");c.classList.toggle("end",left===0)};
+  b.onclick=()=>{if(iv){clearInterval(iv);iv=null;b.textContent="Seguir";return}if(left===0)left=secs;b.textContent="Pausar";iv=setInterval(()=>{left--;show();if(left<=0){clearInterval(iv);iv=null;b.textContent="Empezar";setNow("¡Tiempo!")}},1000)};
+  $("rs-"+key).onclick=()=>{clearInterval(iv);iv=null;left=secs;b.textContent="Empezar";show()};
+  show();
+}
+document.addEventListener("click",e=>{
+  const t=e.target.closest("button");if(!t)return;
+  if(t.dataset.play){run++;setNow("Escuchando");play(t.dataset.play).then(()=>setNow("Repite en voz alta."))}
+  else if(t.dataset.v){voz=t.dataset.v;st.voz=voz;save();draw()}
+  else if(t.dataset.s){vel=+t.dataset.s;st.vel=vel;save();draw()}
+  else if(t.dataset.dot){st.d=st.d||{};const n=+t.dataset.n;st.d[t.dataset.dot]=st.d[t.dataset.dot]===n?n-1:n;save();draw()}
+  else if(t.dataset.start){st.s=st.s||{};st.s[t.dataset.start]=!st.s[t.dataset.start];save();draw()}
+  else if(t.dataset.must){st.m=st.m||{};st.m[t.dataset.must]=!st.m[t.dataset.must];save();draw()}
+  else if(t.dataset.cnt){st.f=st.f||{};st.f[t.dataset.cnt]=(st.f[t.dataset.cnt]||0)+1;save();draw()}
+});
+$("lead").textContent=DADOS.subtitulo||"";
+$("nota").textContent=DADOS.nota_audio||"";
+setNow(DADOS.nota_vozes||"");
+$("sec-d").hidden=!D.length;$("sec-p").hidden=!P.length;$("sec-q").hidden=!Q.length;$("sec-f").hidden=!F.length;$("sec-t").hidden=!T;
+$("go-d").onclick=()=>practice(D,"Dilo tres veces",d=>d*3*1.25+2);
+$("go-q").onclick=()=>practice(Q,"Responde",()=>(DADOS.preguntas||{}).segundos||20);
+$("pt-t").onclick=()=>{st.pt=(st.pt||0)+1;save();draw()};
+$("reset").onclick=()=>{st={voz,vel};save();draw();setNow("Marcas borradas.")};
+timer("f",(DADOS.prohibidas||{}).segundos||120);
+if(T){$("t-titulo").textContent=T.titulo||"Habla un minuto";$("t-como").textContent=T.como||"";timer("t",T.segundos||60)}
+draw();
+}
+</script>
+</body>
+</html>

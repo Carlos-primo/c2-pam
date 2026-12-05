@@ -1,0 +1,39 @@
+{
+  "_comentario": "Copie este arquivo para config.json e edite. A skill cria o config.json sozinha no primeiro uso, se ele não existir. O config.json fica fora do Git: cada computador tem o seu.",
+
+  "marcadores": [
+    { "frase": "abacaxi azul", "rollback": "curto" },
+    { "frase": "girafa azul", "rollback": "longo" }
+  ],
+
+  "_marcadores_ajuda": "A frase que você FALA na gravação quando erra e vai refazer. Precisa ser algo que nunca aparece no seu conteúdo, nem em português nem em espanhol. 'pato amarillo' é ruim para aula de espanhol (cores e animais são vocabulário de aula). 'abacaxi azul' e 'girafa azul' funcionam: são absurdos, têm sílabas fortes e saem parecidos na transcrição em português ou em espanhol ('jirafa azul', 'abacachi azul'), e a busca aceita essas variações. rollback 'curto' = volta uma frase. rollback 'longo' = volta mais, às vezes o bloco inteiro. Pode usar só um.",
+
+  "idioma": "es",
+  "_idioma_ajuda": "Idioma principal da fala no vídeo, para a transcrição: 'es' (aula ou Reel em espanhol) ou 'pt' (explicação em português). Vídeo misto: o idioma em que você fala mais.",
+
+  "silencio": {
+    "ativo": true,
+    "limiar_s": 0.6,
+    "merge_gap_s": 0.15,
+    "noise_db": -30,
+    "dur_min_s": 0.35,
+    "respiro_head_frames": 4,
+    "respiro_tail_frames": 5
+  },
+
+  "_silencio_ajuda": "limiar_s: só apara pausa MAIOR que isso. 0.5 agressivo (Reel), 0.6 equilibrado, 0.8 conservador (aula, onde a pausa para o aluno repetir é de propósito). O respiro deixa uns quadros de pausa para a emenda não ficar robótica.",
+
+  "_merge_gap_ajuda": "Junta silêncios que o ffmpeg partiu por causa de estalo ou respiração no meio da pausa. CUIDADO ao subir: o script não ouve o áudio, só vê os tempos, então juntar por cima de fala APAGA a palavra sem avisar. Estalo dura ~50-150 ms, palavra não. Medido em vídeo real de 12 min: 0.7 comia 21 palavras, 0.3 comia 3, 0.15 não comeu nenhuma.",
+
+  "redundancia": "nao",
+  "_redundancia_ajuda": "'nao' = só corta o que tem marcador falado (recomendado: o que você quer fora, você marca). 'perguntar' = procura repetição e mostra para você decidir.",
+
+  "backend": "auto",
+  "_backend_ajuda": "'auto' detecta o que está instalado. 'palmier' força o Palmier Pro (Mac, com tela). 'video-use' força o video-use (ffmpeg, sem tela, qualquer sistema).",
+
+  "transcricao": "auto",
+  "_transcricao_ajuda": "'auto' usa a melhor disponível. 'whisper' local (grátis, sem chave). 'assemblyai' ou 'elevenlabs' se houver chave no .env (tempo por palavra mais preciso).",
+
+  "fps": 30,
+  "_fps_ajuda": "Quadros por segundo do vídeo. A skill confere e corrige se for diferente."
+}

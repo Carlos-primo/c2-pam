@@ -1,0 +1,40 @@
+{
+ "titulo": "Ejercicios de habla",
+ "subtitulo": "Clase del 05/12. Toca para escuchar y repite en voz alta. \"Practicar seguido\" toca una frase tras otra y te deja tiempo para repetir.",
+ "chave": "habla-ana-2026-12-05",
+ "dilo": [
+  {"id": "d1", "texto": "Creo que voy a viajar en marzo."},
+  {"id": "d2", "texto": "Vamos a probar el restaurante nuevo."},
+  {"id": "d3", "texto": "Seguramente mañana lo termino."},
+  {"id": "d4", "texto": "Es bueno, pero es caro."},
+  {"id": "d5", "texto": "Solo necesito diez minutos."},
+  {"id": "d6", "texto": "Cometí muchos errores, pero aprendí."}
+ ],
+ "pronuncia": [
+  {"id": "p1", "palavra": "ejemplo", "seo": "/ê.RRÊM.plô/", "dica": "La J es fuerte.", "audio": "Ejemplo. Te doy un ejemplo."},
+  {"id": "p2", "palavra": "creo", "seo": "/KRÊ.ô/", "dica": "La O final no se vuelve U.", "audio": "Creo. Creo que sí."}
+ ],
+ "preguntas": {
+  "segundos": 20,
+  "inicios": ["Creo que...", "No creo que...", "Seguramente..."],
+  "itens": [
+   {"id": "q1", "texto": "¿Qué vas a hacer en tus próximas vacaciones?"},
+   {"id": "q2", "texto": "¿Qué es lo más difícil de tu trabajo?"}
+  ]
+ },
+ "prohibidas": {
+  "segundos": 120,
+  "itens": [
+   {"id": "f1", "no": "acredito", "si": "creo", "ejemplo": "Creo que sí."},
+   {"id": "f2", "no": "mas", "si": "pero", "ejemplo": "Pero no."},
+   {"id": "f3", "no": "apenas", "si": "solo", "ejemplo": "Solo un poco."}
+  ]
+ },
+ "pitch": {
+  "titulo": "Un minuto hablando",
+  "como": "Cuenta tu último viaje como si la profesora no supiera nada. Toca cada palabra cuando la uses. La profesora cuenta las palabras en portugués.",
+  "segundos": 60,
+  "obligatorias": ["creo que", "pero", "solo", "vamos a", "para que..."],
+  "modelo": {"id": "t1", "texto": "Fui a la playa para que mis hijos conocieran el mar.", "nota": "Ejemplo de \"para que\" + subjuntivo"}
+ }
+}

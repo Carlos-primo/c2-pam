@@ -1,0 +1,136 @@
+/* Carrossel do Instagram: slides 1080x1350 (4:5).
+   Cor e fonte vêm só de marca/design-system/tokens.css (variáveis --ds-*, --c-* e --d-*).
+   Para mudar a marca, usar a skill design-system; nunca colocar cor fixa aqui.
+   Tamanhos multiplicados por --esc, que o montar.py ajusta quando o texto sobra ou falta. */
+
+/* ---------- fundo claro (padrão): tokens da tela clara ---------- */
+.slide.claro{
+  --bg:var(--ds-surface);--surface:var(--ds-surface-2);
+  --ink-strong:var(--ds-text-strong);--ink-body:var(--ds-text);--ink-muted:var(--ds-text-muted);
+  --accent:var(--ds-accent-ink);--signal:var(--ds-signal);
+  --pill:var(--ds-accent);--on-pill:var(--ds-on-accent);
+  --border:var(--ds-border);
+  --good:var(--ds-good);--good-soft:var(--ds-good-soft);
+  --bad:var(--ds-bad);--bad-soft:var(--ds-bad-soft);
+  --halo-1:color-mix(in srgb,var(--ds-accent) 9%,transparent);
+  --halo-2:color-mix(in srgb,var(--ds-signal) 12%,transparent);
+}
+/* ---------- fundo escuro: tokens da capa escura ---------- */
+.slide.escuro{
+  --bg:var(--c-bg);--surface:color-mix(in srgb,var(--c-ink-strong) 6%,var(--c-bg));
+  --ink-strong:var(--c-ink-strong);--ink-body:var(--c-ink);--ink-muted:var(--c-ink-2);
+  --accent:var(--c-accent);--signal:var(--c-accent);
+  --pill:var(--c-accent);--on-pill:var(--c-bg);
+  --border:color-mix(in srgb,var(--c-ink-strong) 14%,transparent);
+  --good:color-mix(in srgb,var(--ds-good) 55%,white);--good-soft:color-mix(in srgb,var(--ds-good) 18%,transparent);
+  --bad:color-mix(in srgb,var(--ds-bad) 55%,white);--bad-soft:color-mix(in srgb,var(--ds-bad) 18%,transparent);
+  --halo-1:color-mix(in srgb,var(--c-accent) 12%,transparent);
+  --halo-2:color-mix(in srgb,var(--c-ink-strong) 5%,transparent);
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#808080}
+body{font-family:var(--d-sans);-webkit-font-smoothing:antialiased;
+  display:flex;flex-direction:column;gap:40px;align-items:center;padding:40px 0}
+
+.slide{--esc:1;position:relative;width:1080px;height:1350px;overflow:hidden;background:var(--bg);color:var(--ink-body);
+  display:flex;flex-direction:column;padding:84px 88px 76px}
+.halo{position:absolute;inset:0;pointer-events:none;z-index:0}
+.halo.a{background:radial-gradient(720px 560px at 96% 2%,var(--halo-1),transparent 70%),
+  radial-gradient(760px 620px at 0% 100%,var(--halo-2),transparent 70%)}
+.halo.b{background:radial-gradient(720px 560px at 2% 4%,var(--halo-2),transparent 70%),
+  radial-gradient(700px 580px at 100% 98%,var(--halo-1),transparent 70%)}
+.slide>*:not(.halo):not(.fundo):not(.recorte):not(.protege):not(.protege-topo){position:relative;z-index:2}
+
+/* ---------- topo e rodapé ---------- */
+.topo{display:flex;justify-content:space-between;align-items:center;min-height:30px}
+.eyebrow{font:500 22px/1 var(--d-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);
+  display:flex;align-items:center;gap:14px}
+.eyebrow::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--signal)}
+.contador{font:500 22px/1 var(--d-mono);color:var(--ink-muted);letter-spacing:.06em;font-variant-numeric:tabular-nums}
+.rodape{display:flex;justify-content:space-between;align-items:center;min-height:56px;margin-top:28px}
+.assina{display:flex;align-items:center;gap:16px;font:500 24px/1 var(--d-mono);color:var(--ink-muted)}
+.avatar{width:56px;height:56px;border-radius:50%;object-fit:cover;object-position:50% 15%;
+  background:var(--surface);border:1px solid var(--border)}
+.avatar.sem-foto{display:grid;place-items:center;font:600 22px/1 var(--d-sans);color:var(--on-pill);background:var(--pill);border:0}
+.arraste{display:flex;align-items:center;gap:12px;font:500 22px/1 var(--d-mono);letter-spacing:.14em;
+  text-transform:uppercase;color:var(--ink-muted)}
+.arraste svg{width:30px;height:30px;stroke:var(--signal)}
+.logo-mini{height:52px;max-width:260px;object-fit:contain}
+
+/* ---------- miolo ---------- */
+.miolo{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column;justify-content:center;
+  gap:calc(36px*var(--esc));padding-top:28px}
+.miolo.baixo{justify-content:flex-end}
+.titulo{font-family:var(--d-title);font-weight:700;font-size:calc(84px*var(--esc));line-height:1.06;letter-spacing:-.02em;color:var(--ink-strong)}
+.titulo.grande{font-size:calc(100px*var(--esc));line-height:1.02}
+.titulo.medio{font-size:calc(68px*var(--esc));line-height:1.1}
+.titulo em,.frase em,.tweet-texto em,.legenda em,.corpo em,.sub em,.frase-troca em,.lista em{font-style:normal;color:var(--accent)}
+.corpo{font-size:calc(38px*var(--esc));line-height:1.48;color:var(--ink-body)}
+.corpo p+p{margin-top:calc(22px*var(--esc))}
+strong{color:var(--ink-strong);font-weight:700}
+.sub{font-size:calc(40px*var(--esc));line-height:1.4;color:var(--ink-body)}
+
+.lista{list-style:none;display:flex;flex-direction:column}
+.lista li{display:flex;gap:28px;align-items:baseline;padding:calc(26px*var(--esc)) 0;border-top:1px solid var(--border);
+  font-size:calc(38px*var(--esc));line-height:1.4;color:var(--ink-body)}
+.lista li:last-child{border-bottom:1px solid var(--border)}
+.lista .n{font:500 calc(26px*var(--esc))/1 var(--d-mono);color:var(--accent);min-width:46px}
+
+/* ---------- troca: não diga / diga ---------- */
+.troca-linha{display:flex;gap:28px;align-items:flex-start;padding:calc(30px*var(--esc)) calc(34px*var(--esc));border-radius:var(--ds-radius,12px)}
+.troca-linha.errado{background:var(--bad-soft)}
+.troca-linha.certo{background:var(--good-soft)}
+.selo-troca{flex:none;width:calc(52px*var(--esc));height:calc(52px*var(--esc));border-radius:50%;display:grid;place-items:center;margin-top:4px}
+.selo-troca svg{width:58%;height:58%;stroke:var(--bg)}
+.errado .selo-troca{background:var(--bad)}
+.certo .selo-troca{background:var(--good)}
+.rotulo{font:600 calc(22px*var(--esc))/1 var(--d-mono);letter-spacing:.12em;text-transform:uppercase;margin-bottom:calc(14px*var(--esc))}
+.errado .rotulo{color:var(--bad)}
+.certo .rotulo{color:var(--good)}
+.frase-troca{font-family:var(--d-title);font-weight:600;font-size:calc(54px*var(--esc));line-height:1.15;color:var(--ink-strong)}
+.errado .frase-troca{text-decoration:line-through;text-decoration-thickness:3px;text-decoration-color:var(--bad);color:var(--ink-muted)}
+
+.valor{font:700 calc(180px*var(--esc))/1 var(--d-mono);letter-spacing:-.04em;color:var(--accent);font-variant-numeric:tabular-nums}
+.legenda{font-family:var(--d-title);font-weight:700;font-size:calc(56px*var(--esc));line-height:1.15;color:var(--ink-strong)}
+.fonte{font:500 22px/1.4 var(--d-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-muted)}
+
+.frase{font-family:var(--d-title);font-weight:700;font-size:calc(72px*var(--esc));line-height:1.14;color:var(--ink-strong)}
+.aspas{font:700 160px/0.6 var(--d-title);color:var(--signal);height:70px}
+
+/* ---------- fotos ---------- */
+.fundo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.recorte{position:absolute;left:50%;transform:translateX(-50%);top:60px;height:1180px;z-index:1;
+  -webkit-mask-image:linear-gradient(180deg,#000 62%,transparent 92%);mask-image:linear-gradient(180deg,#000 62%,transparent 92%)}
+.protege{position:absolute;left:0;right:0;bottom:0;height:60%;z-index:1;
+  background:linear-gradient(180deg,transparent 0%,color-mix(in srgb,var(--bg) 78%,transparent) 45%,var(--bg) 80%)}
+.fundo~.protege-topo{position:absolute;left:0;right:0;top:0;height:240px;z-index:1;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--bg) 88%,transparent) 0%,transparent 100%)}
+.pb{filter:grayscale(1) contrast(1.06)}
+.foto-card{width:100%;flex:1;min-height:calc(300px*var(--esc));max-height:620px;object-fit:cover;border-radius:18px;
+  border:1px solid var(--border);box-shadow:0 12px 32px -14px rgba(0,0,0,.35)}
+.pendente{width:100%;flex:1;min-height:300px;border:2px dashed var(--signal);border-radius:18px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:40px;text-align:center;
+  background:var(--surface)}
+.pendente b{font:600 24px/1 var(--d-mono);letter-spacing:.14em;color:var(--accent)}
+.pendente span{font-size:30px;line-height:1.4;color:var(--ink-muted);max-width:760px}
+.fundo.pendente,.recorte.pendente{position:absolute;inset:auto;right:88px;left:88px;top:180px;height:620px;width:auto;transform:none;z-index:1}
+
+/* ---------- CTA ---------- */
+.marca{display:flex;align-items:center;gap:26px}
+.logo-cta{max-height:120px;max-width:520px;object-fit:contain}
+.avatar.grande{width:120px;height:120px;font-size:44px}
+.wordmark{font-family:var(--d-title);font-weight:700;font-size:56px;letter-spacing:-.02em;color:var(--ink-strong)}
+.acao{align-self:flex-start;background:var(--pill);color:var(--on-pill);font-weight:700;
+  font-size:calc(38px*var(--esc));padding:26px 44px;border-radius:999px}
+
+/* ---------- estilo tweet ---------- */
+.tweet .miolo{gap:calc(40px*var(--esc))}
+.perfil{display:flex;align-items:center;gap:24px}
+.perfil .avatar{width:104px;height:104px;font-size:38px}
+.perfil .nome{display:flex;align-items:center;gap:12px;font-weight:700;font-size:40px;color:var(--ink-strong)}
+.perfil .handle{font:400 30px/1.3 var(--d-mono);color:var(--ink-muted);margin-top:6px}
+.selo{width:36px;height:36px;border-radius:50%;background:var(--pill);display:grid;place-items:center}
+.selo svg{width:22px;height:22px;stroke:var(--on-pill)}
+.tweet-texto{font-weight:500;font-size:calc(50px*var(--esc));line-height:1.36;letter-spacing:-.01em;color:var(--ink-strong)}
+.tweet-texto p+p{margin-top:calc(30px*var(--esc))}

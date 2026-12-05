@@ -1,0 +1,4 @@
+# Bibliotecas instaladas com npm install (cada computador instala as suas)
+scripts/node_modules/
+scripts/package-lock.json
+__pycache__/

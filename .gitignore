@@ -1,0 +1,44 @@
+.DS_Store
+.env
+*.env
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+node_modules/
+*.egg-info/
+dist/
+build/
+.idea/
+.vscode/
+
+# Atalho por maquina pra .claude/skills (ver AGENTS.md)
+.agents/skills
+
+# Alunos: dados pessoais, aulas, transcricoes e tarefas (LGPD). So o modelo vai pro Git.
+alunos/*
+!alunos/_template/
+
+# Dados que ficam so no computador de quem rodou: WhatsApp, painel, valores, ambiente de voz
+local/
+
+# Confidencial
+propostas/
+contratos/
+financeiro/
+**/propostas/
+**/contratos/
+**/financeiro/
+
+# Painel gerado (refeito a cada rodada pela skill painel-alunos)
+painel/index.html
+painel/status.json
+
+# Previas e arquivos pesados gerados
+*-previa.png
+*.mp4
+*.mov
+
+# Arquivos de trabalho do carrossel (video, audio, previa)
+**/.trabalho/

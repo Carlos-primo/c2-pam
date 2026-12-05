@@ -1,0 +1,86 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&family=JetBrains+Mono:wght@400;500;600&display=swap");
+
+/* Design system da professora: tokens
+   PADRÃO NEUTRO (azul-tinta com um toque terracota). Troque pela marca dela com a skill design-system
+   ("cria meu design system").
+   Este arquivo é a fonte única de cor e fonte para:
+   - painel-alunos (tela): variáveis --ds-*
+   - documento (papel A4: informe do aluno, plano de estudos, certificado, material): --p-*, --c-* (capa escura) e --d-*
+   - carrossel, pagina-de-vendas, slides-ppt e a página de áudio da tarefas-pam: --ds-* e --d-*
+   Mantenha os nomes das variáveis. Mude só os valores. A linha @import precisa ser a primeira do arquivo. */
+
+:root {
+  /* ---------- Fontes ---------- */
+  --d-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --d-title: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --d-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* ---------- Tela (painel, páginas, slides), tema claro ---------- */
+  --ds-bg: #F4F5F7;
+  --ds-surface: #FFFFFF;
+  --ds-surface-2: #ECEEF2;
+  --ds-border: #DEE2E8;
+  --ds-text-strong: #141A24;
+  --ds-text: #2E3644;
+  --ds-text-muted: #5F6878;
+  --ds-accent: #1E3A5F;
+  --ds-accent-ink: #1E3A5F;
+  --ds-on-accent: #FFFFFF;
+  --ds-signal: #D9694A;
+  --ds-good: #0B7A54;  --ds-good-soft: #E3F3EC;
+  --ds-warn: #8F5B00;  --ds-warn-soft: #FBF0DC;
+  --ds-bad: #C8283A;   --ds-bad-soft: #FBE6E8;
+  --ds-radius: 12px;
+  --ds-shadow: 0 1px 2px rgba(20, 26, 36, .06), 0 8px 24px -12px rgba(20, 26, 36, .18);
+
+  /* ---------- Papel (documentos A4) ---------- */
+  --p-paper: #FFFFFF; --p-tint: #F5F6F8; --p-tint-2: #ECEEF2;
+  --p-ink-strong: #141A24; --p-ink: #2E3644; --p-ink-muted: #5F6878;
+  --p-rule: #DEE2E8; --p-rule-strong: #BCC3CE;
+  --p-accent-ink: #1E3A5F;
+  --p-signal: #D9694A;
+  --p-brand: #1E3A5F;
+  --p-good: #0B7A54; --p-warn: #8F5B00; --p-bad: #C8283A;
+  --p-good-soft: #E3F3EC; --p-warn-soft: #FBF0DC; --p-bad-soft: #FBE6E8;
+
+  /* ---------- Capa escura (documentos com capa) ---------- */
+  --c-bg: #141A24; --c-ink-strong: #F5F6F8; --c-ink: #CDD3DC; --c-ink-2: #9AA3B2; --c-ink-3: #8A93A3; --c-accent: #F09A7E;
+}
+
+/* ---------- Tela (painel, páginas, slides), tema escuro ---------- */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ds-bg: #0F141C;
+    --ds-surface: #161D28;
+    --ds-surface-2: #1E2734;
+    --ds-border: #2A3442;
+    --ds-text-strong: #F2F4F7;
+    --ds-text: #CDD3DC;
+    --ds-text-muted: #8F99A8;
+    --ds-accent: #8FB3E0;
+    --ds-accent-ink: #A9C6EA;
+    --ds-on-accent: #0F141C;
+    --ds-signal: #F09A7E;
+    --ds-good: #4FD1A1;  --ds-good-soft: rgba(79, 209, 161, .12);
+    --ds-warn: #F2B84B;  --ds-warn-soft: rgba(242, 184, 75, .12);
+    --ds-bad: #FF7A85;   --ds-bad-soft: rgba(255, 122, 133, .12);
+    --ds-shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px -12px rgba(0, 0, 0, .6);
+  }
+}
+:root[data-theme="dark"] {
+  --ds-bg: #0F141C;
+  --ds-surface: #161D28;
+  --ds-surface-2: #1E2734;
+  --ds-border: #2A3442;
+  --ds-text-strong: #F2F4F7;
+  --ds-text: #CDD3DC;
+  --ds-text-muted: #8F99A8;
+  --ds-accent: #8FB3E0;
+  --ds-accent-ink: #A9C6EA;
+  --ds-on-accent: #0F141C;
+  --ds-signal: #F09A7E;
+  --ds-good: #4FD1A1;  --ds-good-soft: rgba(79, 209, 161, .12);
+  --ds-warn: #F2B84B;  --ds-warn-soft: rgba(242, 184, 75, .12);
+  --ds-bad: #FF7A85;   --ds-bad-soft: rgba(255, 122, 133, .12);
+  --ds-shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px -12px rgba(0, 0, 0, .6);
+}

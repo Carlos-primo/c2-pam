@@ -1,0 +1,12 @@
+{
+  "name": "slides-ppt",
+  "private": true,
+  "description": "Converte apresentações HTML (palco 1280x720) em PowerPoint com animações",
+  "dependencies": {
+    "@xmldom/xmldom": "0.9.12",
+    "jszip": "3.10.2",
+    "pptxgenjs": "4.0.1",
+    "puppeteer-core": "25.14.0",
+    "sharp": "0.35.5"
+  }
+}

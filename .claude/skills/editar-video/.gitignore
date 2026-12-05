@@ -1,0 +1,6 @@
+# Preferências e chaves deste computador
+config.json
+.env
+# Cache de transcrição e áudio extraído (se a saída for gravada aqui dentro)
+.cache/
+__pycache__/
