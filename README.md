@@ -41,6 +41,7 @@ Leva uns 10 minutos. Se travar em algum programa, peça ajuda ao próprio Claude
 | Você diz | O que acontece |
 |---|---|
 | "novo aluno" | Cadastra o aluno: nível, variante, objetivo, pacote, WhatsApp |
+| "vou dar aula para a Ana" | Abre o C2Pilot: durante a aula, uma janela mostra o que o aluno errou e o certo (só Windows) |
 | "gera a tarefa da Ana" + a transcrição da aula | Erros, palavras foco, exercícios e a página de áudio (skill `tarefas-pam`) |
 | "atualiza meu painel" | Alunos por prioridade: tarefa por gerar, pacote vencendo, pagamento, sem aula há dias; números do negócio |
 | "faz o informe da Ana", "plano de estudos", "certificado", "folha de exercícios em PDF" | PDF com a tua marca |

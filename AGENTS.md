@@ -98,7 +98,8 @@ alunos/<slug>/
 - Cadastro: skill `novo-aluno` (`.claude/skills/novo-aluno/`), a partir de `alunos/_template/contexto.md`.
 - **Depois de cada aula**, a tarefa de casa sai pela skill `tarefas-pam` (`.claude/skills/tarefas-pam/`): erros da
   aula, palavras foco, exercícios de fala, escrita e entretenimento, e a página com áudio de cada frase.
-  A transcrição pode vir colada no chat, de um arquivo, do Meet/Zoom ou de um link do Fathom.
+  A transcrição pode vir do C2Pilot (skill `c2pilot-aula`, que já grava `correcoes.md` durante a aula), colada no
+  chat, de um arquivo, do Meet/Zoom ou de um link do Fathom.
 - `alunos/_template/` é só modelo, não é um aluno real.
 - O `contexto.md` traz a linha `**WhatsApp:**` (conversa ou grupo do aluno, com o ID `...@g.us` quando for grupo).
   Ali vai só nome e ID, nunca o conteúdo das conversas.
@@ -126,6 +127,7 @@ Cada produto (curso gravado, mentoria, turma, e-book, aula avulsa) tem uma pasta
 |---|---|
 | `setup` | Configura o negócio na primeira vez |
 | `novo-aluno` | Cadastra aluno: pasta, contexto, pasta no Drive (opcional) |
+| `c2pilot-aula` | Copiloto ao vivo da aula (Windows): corrige o espanhol do aluno numa janela e deixa as correções para a tarefa |
 | `tarefas-pam` | Tarefa de casa depois da aula, pelo método da Pam, com página de áudio |
 | `painel-alunos` | Painel do negócio: alunos por prioridade, o que fazer agora e números (alunos ativos, renovações, receita) |
 | `documento` | PDF com a marca: informe do aluno, plano de estudos, certificado, material de aula |

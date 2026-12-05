@@ -34,7 +34,7 @@ referências desta skill. Nunca sugira a forma que ela trocou.
 
 | Fonte | Onde |
 |---|---|
-| Correções já feitas | `alunos/<slug>/aulas/<AAAA-MM-DD>/correcoes.md` (tabela: disse, o certo, por quê) |
+| Correções já feitas (o C2Pilot grava durante a aula) | `alunos/<slug>/aulas/<AAAA-MM-DD>/correcoes.md` (tabela: disse, o certo, por quê) e `resumen.md` |
 | Transcrição da aula | `alunos/<slug>/aulas/<AAAA-MM-DD>/transcricao.md` |
 | Transcrição colada no chat, arquivo (.txt, .docx, .vtt do Meet ou Zoom) | copie para `aulas/<data>/transcricao.md` antes de começar |
 | Link do Fathom | leia pelo conector do Fathom, se estiver ligado; senão peça o texto |
@@ -60,7 +60,9 @@ Junte as correções da aula com o placar acumulado e conte quantas vezes cada e
   estrutura corrige vários erros de uma vez.
 - **Palavras foco**: 6 a 8 palavras ou expressões em que ele mais erra. Elas aparecem em todos os exercícios.
 
-Atualize `placar.md` e a linha `**Erros que mais se repetem:**` do `contexto.md` (só os 3 a 5 principais).
+Atualize a linha `**Erros que mais se repetem:**` do `contexto.md` (só os 3 a 5 principais). O `placar.md`:
+se existir `alunos/<slug>/erros.json`, quem mantém é o C2Pilot (refaz a cada aula): só leia. Sem C2Pilot,
+atualize o `placar.md` você.
 
 ## 2. Escrever a tarefa
 

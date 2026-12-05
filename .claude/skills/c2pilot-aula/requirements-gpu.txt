@@ -1,0 +1,4 @@
+# Só em computador com placa de vídeo NVIDIA: bibliotecas do CUDA 12 para a transcrição rápida
+nvidia-cublas-cu12
+nvidia-cuda-nvrtc-cu12
+nvidia-cudnn-cu12>=9,<10

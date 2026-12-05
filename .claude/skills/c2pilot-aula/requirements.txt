@@ -1,0 +1,4 @@
+# C2Pilot da aula: transcrição local e captura do som do Windows
+faster-whisper>=1.1
+PyAudioWPatch>=0.2.12
+numpy
